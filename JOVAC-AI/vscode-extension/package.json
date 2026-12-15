@@ -1,0 +1,104 @@
+{
+  "name": "jovac-ai",
+  "displayName": "JOVAC AI \u2013 Code Assistant",
+  "description": "Local AI code comments, explanations and analysis using Ollama.",
+  "version": "1.0.1",
+  "publisher": "jovac-local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onView:jovac.panel"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "jovac.generate",
+        "title": "JOVAC: Generate AI Comments"
+      },
+      {
+        "command": "jovac.explain",
+        "title": "JOVAC: Explain Code"
+      },
+      {
+        "command": "jovac.analyze",
+        "title": "JOVAC: Analyze Code"
+      },
+      {
+        "command": "jovac.apply",
+        "title": "JOVAC: Apply Preview"
+      },
+      {
+        "command": "jovac.status",
+        "title": "JOVAC: Check Ollama"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "jovac.generate",
+        "key": "ctrl+alt+j",
+        "when": "editorTextFocus && !editorReadonly"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "jovac.generate",
+          "group": "jovac@1"
+        },
+        {
+          "command": "jovac.explain",
+          "group": "jovac@2"
+        },
+        {
+          "command": "jovac.analyze",
+          "group": "jovac@3"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "jovac",
+          "title": "JOVAC AI",
+          "icon": "icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "jovac": [
+        {
+          "id": "jovac.panel",
+          "name": "Code Assistant",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "JOVAC AI",
+      "properties": {
+        "jovac.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:3b",
+          "description": "Installed local Ollama model"
+        },
+        "jovac.timeoutSeconds": {
+          "type": "number",
+          "default": 180,
+          "minimum": 10,
+          "maximum": 900
+        },
+        "jovac.pythonCommand": {
+          "type": "string",
+          "default": "python",
+          "description": "Python executable for AST validation (use python3 if necessary)."
+        }
+      }
+    }
+  }
+}
